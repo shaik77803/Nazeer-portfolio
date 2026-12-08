@@ -1,0 +1,1474 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaik Nazeer | Software Associate &amp; Python / AI-ML Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#0E0A0B',
+              900: '#180B0E',
+              850: '#1C0D10',
+              800: '#220F13',
+              750: '#2C1318',
+            },
+            crimson: {
+              DEFAULT: '#EA281B',
+              bright: '#FF3326',
+              glow: '#FF574A',
+              muted: '#B5A8AA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Animations, Obsidian & Crimson Theme Styles & Interactive Micro-Effects -->
+  <style>
+    :root {
+      --bg-obsidian: #0E0A0B;
+      --bg-band: #180B0E;
+      --bg-card: #220F13;
+      --bg-card-hover: #2C1318;
+      --crimson-primary: #EA281B;
+      --crimson-bright: #FF3326;
+      --text-warm-gray: #B5A8AA;
+    }
+
+    body {
+      background-color: #0E0A0B;
+      color: #FFFFFF;
+    }
+
+    /* Subtle Crimson Cyber-Grid Overlay */
+    .bg-crimson-grid {
+      background-size: 52px 52px;
+      background-image:
+        linear-gradient(to right, rgba(234, 40, 27, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 40, 27, 0.045) 1px, transparent 1px);
+    }
+
+    /* Large Ambient Burgundy-Red Radial Nebula Orbs */
+    @keyframes floatNebulaSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(40px, -28px, 0) scale(1.06); }
+      66% { transform: translate3d(-32px, 30px, 0) scale(0.96); }
+    }
+    .nebula-orb-1 { animation: floatNebulaSlow 20s ease-in-out infinite; }
+    .nebula-orb-2 { animation: floatNebulaSlow 25s ease-in-out infinite reverse; }
+    .nebula-orb-3 { animation: floatNebulaSlow 22s ease-in-out infinite 3s; }
+
+    /* Continuous Orbital Rotating Rings Around Portrait */
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-ccw-med { animation: spinCCW 22s linear infinite; }
+    .orbit-cw-slow { animation: spinCW 34s linear infinite; }
+
+    /* Multi-Axis 3D Gyroscopic Rings in Crimson & White */
+    .gyro-stage {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+    @keyframes gyroTiltA {
+      0% { transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg); }
+    }
+    @keyframes gyroTiltB {
+      0% { transform: rotateX(-64deg) rotateY(22deg) rotateZ(360deg); }
+      100% { transform: rotateX(-64deg) rotateY(22deg) rotateZ(0deg); }
+    }
+    .gyro-ring-a {
+      animation: gyroTiltA 11s linear infinite;
+      transform-style: preserve-3d;
+    }
+    .gyro-ring-b {
+      animation: gyroTiltB 15s linear infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* Rotating Conic Crimson Halo Border */
+    @keyframes conicHaloRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .conic-halo-ring {
+      background: conic-gradient(from 0deg, #EA281B, #FF574A, #7F1D1D, #FFFFFF, #EA281B);
+      animation: conicHaloRotate 6.5s linear infinite;
+    }
+
+    /* Floating White Stat/Award Cards Around Portrait */
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .badge-float-1 { animation: badgeFloat 3.8s ease-in-out infinite; }
+    .badge-float-2 { animation: badgeFloat 4.4s ease-in-out infinite 0.8s; }
+
+    /* Typing Cursor Blink */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.92em;
+      background-color: #FFFFFF;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      animation: cursorBlink 0.9s infinite;
+    }
+
+    /* Crimson Shimmer Sweep on Main Name */
+    @keyframes nameCrimsonGlow {
+      0%, 100% { text-shadow: 0 0 18px rgba(234, 40, 27, 0.35), 0 0 36px rgba(234, 40, 27, 0.15); }
+      50% { text-shadow: 0 0 28px rgba(255, 51, 38, 0.72), 0 0 54px rgba(234, 40, 27, 0.38); }
+    }
+    .name-crimson-glow {
+      animation: nameCrimsonGlow 3s ease-in-out infinite;
+    }
+
+    /* Continuous Infinite Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Scroll-Triggered Reveal Motion */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Crimson Card Surface & Tactile Hover */
+    .crimson-card {
+      background-color: #220F13;
+      border: 1px solid rgba(234, 40, 27, 0.22);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .crimson-card:hover {
+      background-color: #2C1318;
+      border-color: #EA281B;
+      box-shadow: 0 14px 36px -10px rgba(234, 40, 27, 0.28);
+    }
+
+    /* Vibrant Crimson CTA Button */
+    .btn-crimson {
+      background-color: #EA281B;
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(234, 40, 27, 0.38);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-crimson:hover {
+      background-color: #FF382B;
+      box-shadow: 0 10px 28px rgba(255, 51, 38, 0.52);
+    }
+
+    /* 3D Perspective Tilt & Tactile Press */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .tap-interactive {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .tap-interactive:active {
+      transform: scale(0.97) !important;
+    }
+
+    /* Internal Liquid Ripple */
+    @keyframes liquidRipple {
+      0% { transform: scale(0); opacity: 0.65; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    .internal-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(234, 40, 27, 0.35) 55%, transparent 75%);
+      animation: liquidRipple 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 20;
+    }
+
+    /* Global Tap Shockwave & Micro-Sparks (Crimson & White) */
+    @keyframes globalShockwave {
+      0% { width: 12px; height: 12px; margin-left: -6px; margin-top: -6px; opacity: 0.9; border-width: 2.5px; }
+      100% { width: 96px; height: 96px; margin-left: -48px; margin-top: -48px; opacity: 0; border-width: 0.5px; }
+    }
+    .tap-shockwave {
+      position: fixed;
+      border-radius: 9999px;
+      border-style: solid;
+      border-color: #EA281B;
+      box-shadow: 0 0 14px rgba(234, 40, 27, 0.75), inset 0 0 8px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 9998;
+      animation: globalShockwave 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkFly {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--tx), var(--ty), 0) scale(0.2) rotate(var(--rot)); opacity: 0; }
+    }
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparkFly 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Crimson & White Shimmer Sweep on Cards */
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.08) 38%, rgba(234, 40, 27, 0.24) 52%, rgba(255, 87, 74, 0.14) 66%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .holo-card.holo-sweep::before,
+    .holo-card:hover::before {
+      animation: holoSweepAnim 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes holoSweepAnim {
+      0% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Skill Pill Pop */
+    @keyframes skillBouncePulse {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.92); }
+      70% { transform: scale(1.08); box-shadow: 0 0 18px rgba(234, 40, 27, 0.7); }
+      100% { transform: scale(1); }
+    }
+    .skill-pop {
+      animation: skillBouncePulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Photo Tap Spin */
+    @keyframes photoSpinPulse {
+      0% { transform: scale(1) rotateY(0deg); }
+      40% { transform: scale(0.95) rotateY(-16deg); }
+      75% { transform: scale(1.04) rotateY(360deg); }
+      100% { transform: scale(1) rotateY(360deg); }
+    }
+    .photo-tap-anim {
+      animation: photoSpinPulse 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ========================================================================= */
+    /* PROJECT-SPECIFIC LIVE ANIMATION STAGE STYLES (PROJECTS 01 – 04)           */
+    /* ========================================================================= */
+    @keyframes cvLaserSweep {
+      0%, 100% { top: 8%; opacity: 0.95; }
+      50% { top: 86%; opacity: 0.65; }
+    }
+    .cv-laser-line {
+      animation: cvLaserSweep 2.4s ease-in-out infinite;
+    }
+    @keyframes bboxTargetPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+    .cv-bbox-target {
+      animation: bboxTargetPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes ingredientBobA {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+    @keyframes ingredientBobB {
+      0%, 100% { transform: translateY(-4px) rotate(3deg); }
+      50% { transform: translateY(5px) rotate(-3deg); }
+    }
+    .ing-float-a { animation: ingredientBobA 2.8s ease-in-out infinite; }
+    .ing-float-b { animation: ingredientBobB 3.2s ease-in-out infinite; }
+
+    @keyframes apiPacketFlow {
+      0% { left: -24%; opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { left: 105%; opacity: 0; }
+    }
+    .api-packet-dot {
+      animation: apiPacketFlow 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes vinylRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: vinylRotate 4.5s linear infinite;
+    }
+    @keyframes noteFloatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+    }
+    .music-note-1 { animation: noteFloatUp 2.1s ease-out infinite; }
+    .music-note-2 { animation: noteFloatUp 2.1s ease-out infinite 1.05s; }
+
+    /* ========================================================================= */
+    /* SPOTLIGHT RESUME PDF SHOWCASE BOX (BOTTOM HIGHLIGHT SECTION)              */
+    /* ========================================================================= */
+    @keyframes resumeConicSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .resume-spotlight-border {
+      background: conic-gradient(from 0deg, #EA281B, #FFFFFF, #FF574A, #2C1318, #EA281B);
+      animation: resumeConicSpin 7s linear infinite;
+    }
+
+    @keyframes pulseCtaGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(234, 40, 27, 0.55), 0 0 44px rgba(234, 40, 27, 0.25); transform: scale(1); }
+      50% { box-shadow: 0 0 34px rgba(255, 51, 38, 0.9), 0 0 64px rgba(234, 40, 27, 0.48); transform: scale(1.025); }
+    }
+    .btn-resume-pulse {
+      animation: pulseCtaGlow 2.4s ease-in-out infinite;
+    }
+    .btn-resume-pulse:hover {
+      animation: none;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    @keyframes atsScanSweep {
+      0%, 100% { top: 6%; opacity: 0.95; }
+      50% { top: 90%; opacity: 0.7; }
+    }
+    .ats-resume-laser {
+      animation: atsScanSweep 2.8s ease-in-out infinite;
+    }
+
+    @keyframes docParticleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.35; }
+      50% { transform: translateY(-14px) rotate(8deg); opacity: 0.85; }
+    }
+    .doc-sparkle-1 { animation: docParticleFloat 3.6s ease-in-out infinite; }
+    .doc-sparkle-2 { animation: docParticleFloat 4.2s ease-in-out infinite 1.1s; }
+    .doc-sparkle-3 { animation: docParticleFloat 3.9s ease-in-out infinite 2.0s; }
+  </style>
+</head>
+<body class="bg-[#0E0A0B] text-white font-sans antialiased selection:bg-[#EA281B] selection:text-white relative overflow-x-hidden">
+
+  <!-- Full-Viewport Automatic Continuous Background Canvas -->
+  <canvas id="ambient-motion-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Atmospheric Crimson Sky Pulse Layer -->
+  <div id="sky-flash-layer" class="fixed inset-0 pointer-events-none z-[1] opacity-0 transition-opacity duration-200" style="background: radial-gradient(circle at 72% 22%, rgba(234, 40, 27, 0.22), rgba(127, 29, 29, 0.08) 55%, transparent 100%);"></div>
+
+  <!-- Crimson Grid & Large Radial Dark Burgundy Ambient Glow Spheres -->
+  <div class="fixed inset-0 bg-crimson-grid pointer-events-none z-0"></div>
+  <div class="fixed -top-28 -left-28 w-[32rem] h-[32rem] rounded-full pointer-events-none z-0 nebula-orb-1" style="background: radial-gradient(circle, rgba(234, 40, 27, 0.16) 0%, rgba(36, 13, 17, 0.08) 55%, transparent 75%);"></div>
+  <div class="fixed top-1/4 -right-28 w-[34rem] h-[34rem] rounded-full pointer-events-none z-0 nebula-orb-2" style="background: radial-gradient(circle, rgba(234, 40, 27, 0.14) 0%, rgba(36, 13, 17, 0.06) 55%, transparent 75%);"></div>
+  <div class="fixed -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full pointer-events-none z-0 nebula-orb-3" style="background: radial-gradient(circle, rgba(185, 28, 28, 0.14) 0%, transparent 70%);"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Interactive 1-Page ATS Resume Quick Preview Modal -->
+  <div id="resume-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div id="resume-preview-modal-box" class="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-3xl bg-[#180B0E] border-2 border-[#EA281B] shadow-2xl transform transition-all scale-95 opacity-0 overflow-hidden">
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 bg-[#0E0A0B] border-b border-[#EA281B]/30 shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-[#EA281B] text-white">1-Page ATS PDF</span>
+          <h3 class="font-display text-base sm:text-xl font-extrabold text-white">Shaik Nazeer — Resume Preview</h3>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="Shaik_Nazeer_Resume.pdf" download="Shaik_Nazeer_Resume.pdf" data-spark="📄" class="download-cv-trigger tap-interactive btn-crimson inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"></path>
+            </svg>
+            <span>Download PDF</span>
+          </a>
+          <button id="close-resume-preview-btn" type="button" aria-label="Close Resume Preview" class="tap-interactive p-2 rounded-xl bg-[#220F13] text-white hover:bg-[#EA281B] transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-y-auto p-4 sm:p-7 bg-[#0E0A0B]/70">
+        <div class="mx-auto max-w-2xl rounded-xl bg-white text-[#0F172A] p-6 sm:p-9 shadow-2xl border border-slate-200 font-sans text-xs sm:text-[13px] leading-relaxed">
+          <div class="text-center border-b-2 border-slate-900 pb-3">
+            <h4 class="text-lg sm:text-xl font-extrabold tracking-wide uppercase text-slate-900">SHAIK NAZEER</h4>
+            <p class="mt-1 text-slate-700 font-medium">
+              Ponnur, Guntur Dist., AP &nbsp;|&nbsp; +91 7780363569 &nbsp;|&nbsp; nazeershaik1510@gmail.com &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/nazeer-shaik-a25906320" target="_blank" rel="noopener noreferrer" class="text-blue-800 underline font-semibold">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://github.com/shaik77803" target="_blank" rel="noopener noreferrer" class="text-blue-800 underline font-semibold">GitHub</a>
+            </p>
+          </div>
+
+          <div class="mt-3.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Professional Summary</h5>
+            <p class="mt-1.5 text-slate-800">
+              Computer Science (AI &amp; ML) undergraduate skilled in Python, Flutter, and front-end web development. Experienced in building clean-architecture mobile apps, computer vision pipelines, and responsive web platforms, seeking an entry-level Software Associate role.
+            </p>
+          </div>
+
+          <div class="mt-3.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Technical Skills</h5>
+            <ul class="mt-1.5 space-y-1 text-slate-800">
+              <li><strong>Languages:</strong> Python, Java, Dart, JavaScript, SQL, C (Basics)</li>
+              <li><strong>AI / ML &amp; Cloud:</strong> Computer Vision, OpenCV, TensorFlow/Keras, Generative AI, Google Cloud (Vertex AI)</li>
+              <li><strong>Web &amp; Mobile:</strong> Flutter (Clean Architecture), React.js, HTML5, CSS3, REST APIs</li>
+              <li><strong>Tools &amp; Soft Skills:</strong> Git, GitHub, VS Code, Google Colab | Leadership, Communication, Problem-Solving, Punctuality</li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Work Experience &amp; Internships</h5>
+            <div class="mt-1.5">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Python Intern — CodeAlpha</span>
+                <span>Jan 2024 – Feb 2024</span>
+              </div>
+              <p class="text-slate-700">Developed frontend UI &amp; game logic for the Hangman Python app; earned Certification &amp; Letter of Recommendation (LOR).</p>
+            </div>
+            <div class="mt-1.5">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Web Technology Intern — APSCHE</span>
+                <span>2024</span>
+              </div>
+              <p class="text-slate-700">Completed short-term technical internship building responsive frontend web architectures.</p>
+            </div>
+          </div>
+
+          <div class="mt-3.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Projects</h5>
+            <ul class="mt-1.5 space-y-1.5 text-slate-800">
+              <li><strong>Traffic Signal Recognition System (Python, OpenCV, CNN):</strong> Trained 43-class CNN achieving 96%+ accuracy at 25+ FPS real-time detection.</li>
+              <li><strong>Recipe Recommendation Application (Flutter, Dart, Clean Architecture, REST APIs):</strong> Built 3-layer modular mobile app with offline caching and real-time ingredient lookup.</li>
+              <li><strong>BeatBox — Music Streaming Web Platform (React.js, JS, HTML5, CSS3):</strong> Engineered zero-latency audio playback, custom queue, and responsive UI.</li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Educational Qualification</h5>
+            <ul class="mt-1.5 space-y-1 text-slate-800">
+              <li class="flex justify-between"><span><strong>B.Tech — CSE (AI &amp; ML)</strong>, RV Institute of Technology, Chebrolu</span><strong>2023 – Present | 77%</strong></li>
+              <li class="flex justify-between"><span><strong>Intermediate (M.P.C)</strong>, B.S.R Junior College, Renigunta</span><strong>2020 – 2023 | 60%</strong></li>
+              <li class="flex justify-between"><span><strong>SSC (10th Standard)</strong>, Sai Adarsha Public School, Ponnur</span><strong>2019 – 2020 | 100%</strong></li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Certifications &amp; Languages</h5>
+            <p class="mt-1.5 text-slate-800">
+              Google Cloud Vertex AI Skill Badge &bull; Wadhwani Certified Practice Venture (42 Hrs) &bull; CodeAlpha Python + LOR &bull; APSSDC Python Workshop &bull; Infosys Springboard HTML5 &amp; CSS3. <strong>Languages:</strong> English, Telugu, Urdu, Hindi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credential Verification & Preview Modal -->
+  <div id="credential-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="credential-modal-box" class="relative w-full max-w-lg rounded-3xl bg-[#1C0D10] border border-[#EA281B]/45 p-6 sm:p-8 shadow-2xl transform transition-all scale-95 opacity-0">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="cred-modal-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EA281B] text-white">Verified Credential</span>
+          <h3 id="cred-modal-title" class="mt-3 font-display text-xl sm:text-2xl font-extrabold text-white">Credential Title</h3>
+          <p id="cred-modal-issuer" class="mt-1 text-sm font-bold text-[#FF6B5B]">Issuer</p>
+        </div>
+        <button id="close-cred-modal-btn" type="button" aria-label="Close Credential Modal" class="tap-interactive p-2.5 rounded-xl bg-[#2C1318] text-white hover:bg-[#EA281B] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-5 p-4 rounded-2xl bg-[#0E0A0B] border border-[#EA281B]/30 space-y-2.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[#B5A8AA]">Credential ID / Ref:</span>
+          <span id="cred-modal-id" class="text-white font-bold">VERIFIED-SN-2025</span>
+        </div>
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[#B5A8AA]">Verification Status:</span>
+          <span class="text-emerald-400 font-bold">Authentic &amp; Active &check;</span>
+        </div>
+        <p id="cred-modal-desc" class="pt-2 border-t border-[#EA281B]/20 text-sm text-[#E5DADC] leading-relaxed"></p>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <a id="cred-modal-link" href="https://www.linkedin.com/in/nazeer-shaik-a25906320" target="_blank" rel="noopener noreferrer" class="tap-interactive btn-crimson inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold">
+          <span>Open Verification Profile</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Step GitHub Pages Live Deploy Guide Modal -->
+  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="deploy-modal-box" class="relative w-full max-w-lg rounded-3xl bg-[#1C0D10] border border-[#EA281B]/45 p-6 sm:p-8 shadow-2xl transform transition-all scale-95 opacity-0">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EA281B]/20 text-[#FF574A] border border-[#EA281B]/40">Free Live Hosting</span>
+          <h3 class="mt-3 font-display text-xl sm:text-2xl font-extrabold text-white">Publish Live on GitHub Pages</h3>
+        </div>
+        <button id="close-deploy-modal-btn" type="button" aria-label="Close Deploy Guide" class="tap-interactive p-2.5 rounded-xl bg-[#2C1318] text-white hover:bg-[#EA281B] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <ol class="mt-5 space-y-3 text-sm text-[#E5DADC]">
+        <li class="p-3.5 rounded-2xl bg-[#0E0A0B] border border-[#EA281B]/25">
+          <strong class="text-white font-display">Step 1 — Create GitHub Pages Repo:</strong> Create a public repository named <span class="font-mono text-[#FF574A]">shaik77803.github.io</span> on your GitHub account.
+        </li>
+        <li class="p-3.5 rounded-2xl bg-[#0E0A0B] border border-[#EA281B]/25">
+          <strong class="text-white font-display">Step 2 — Upload 3 Files:</strong> Upload <span class="font-mono text-white">index.html</span>, <span class="font-mono text-white">Shaik_Nazeer_Resume.pdf</span>, and your portrait image (<span class="font-mono text-white">1000472692_5.png</span>) to the root folder.
+        </li>
+        <li class="p-3.5 rounded-2xl bg-[#0E0A0B] border border-[#EA281B]/25">
+          <strong class="text-white font-display">Step 3 — Share Live URL:</strong> Open <span class="font-mono text-[#FF574A]">Settings &rarr; Pages</span>, select <span class="font-mono text-white">main</span> branch, and add <span class="font-mono text-white">https://shaik77803.github.io</span> to your Resume, LinkedIn, and Naukri profile!
+        </li>
+      </ol>
+      <div class="mt-6 flex justify-end gap-3">
+        <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" class="tap-interactive btn-crimson inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold">
+          <span>Create Repo on GitHub &nearr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Interactive Modal Drawer -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="project-modal-box" class="relative w-full max-w-xl rounded-3xl bg-[#1C0D10] border border-[#EA281B]/40 p-6 sm:p-8 shadow-2xl transform transition-all scale-95 opacity-0">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EA281B]/20 text-[#FF574A] border border-[#EA281B]/40">Category</span>
+          <h3 id="modal-title" class="mt-3 font-display text-xl sm:text-2xl font-extrabold text-white">Project Title</h3>
+          <p id="modal-metrics" class="mt-1.5 font-mono text-xs font-bold text-emerald-400">Metrics</p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close Project Details" class="tap-interactive p-2.5 rounded-xl bg-[#2C1318] text-white hover:bg-[#EA281B] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-bullets" class="mt-5 space-y-2.5 text-sm sm:text-base text-[#B5A8AA] leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-[#EA281B]/20">
+        <p class="text-xs font-mono uppercase tracking-wider text-[#B5A8AA] mb-2.5">Architecture &amp; Tech Stack</p>
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <a id="modal-repo-link" href="https://github.com/shaik77803" target="_blank" rel="noopener noreferrer" class="tap-interactive btn-crimson inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold">
+          <span>Open Source Code on GitHub</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#0E0A0B]/90 border-b border-[#EA281B]/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#hero" class="tap-interactive flex items-center gap-2 px-2 py-1 rounded-xl group focus:outline-none">
+          <span class="font-display font-extrabold tracking-tight text-xl sm:text-2xl text-white">
+            Port<span class="text-[#EA281B]">folio.</span>
+          </span>
+        </a>
+
+        <!-- Desktop Section Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-sm font-medium text-[#B5A8AA]">
+          <a href="#hero" class="tap-interactive px-2.5 py-2 rounded-lg text-white hover:text-[#EA281B]">Home</a>
+          <a href="#education" class="tap-interactive px-2.5 py-2 rounded-lg hover:text-[#EA281B]">Education</a>
+          <a href="#skills" class="tap-interactive px-2.5 py-2 rounded-lg hover:text-[#EA281B]">Skills</a>
+          <a href="#projects" class="tap-interactive px-2.5 py-2 rounded-lg hover:text-[#EA281B]">Projects</a>
+          <a href="#internships" class="tap-interactive px-2.5 py-2 rounded-lg hover:text-[#EA281B]">Internships</a>
+          <a href="#certificates" class="tap-interactive px-2.5 py-2 rounded-lg hover:text-[#EA281B]">Certificates</a>
+          <a href="#contact" class="tap-interactive px-2.5 py-2 rounded-lg hover:text-[#EA281B]">Contact</a>
+          <a href="#resume-spotlight" class="tap-interactive px-2.5 py-2 rounded-lg text-[#FF6B5B] hover:text-white font-semibold">Resume</a>
+        </nav>
+
+        <!-- Right Vibrant Red Pill CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="open-deploy-btn" data-spark="🚀" class="tap-interactive hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#220F13] hover:bg-[#2C1318] text-white border border-[#EA281B]/40 text-xs font-mono font-bold cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Deploy Live</span>
+          </button>
+
+          <a href="Shaik_Nazeer_Resume.pdf" download="Shaik_Nazeer_Resume.pdf" data-spark="📄" class="download-cv-trigger tap-interactive btn-crimson hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide">
+            <span>Download Resume (PDF)</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="tap-interactive md:hidden p-2.5 rounded-xl bg-[#220F13] text-white border border-[#EA281B]/30 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#EA281B]/20 bg-[#180B0E]/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#hero" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-[#220F13]">Home</a>
+      <a href="#education" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#B5A8AA] hover:text-white hover:bg-[#220F13]">Education &amp; Academic Details</a>
+      <a href="#skills" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#B5A8AA] hover:text-white hover:bg-[#220F13]">Technical &amp; Soft Skills</a>
+      <a href="#projects" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#B5A8AA] hover:text-white hover:bg-[#220F13]">Projects (4)</a>
+      <a href="#internships" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#B5A8AA] hover:text-white hover:bg-[#220F13]">Internships (2)</a>
+      <a href="#certificates" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#B5A8AA] hover:text-white hover:bg-[#220F13]">Certificates &amp; Achievements (6)</a>
+      <a href="#contact" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#B5A8AA] hover:text-white hover:bg-[#220F13]">Contact</a>
+      <a href="#resume-spotlight" class="tap-interactive mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#FF6B5B] hover:text-white hover:bg-[#220F13]">Resume Spotlight</a>
+      <a href="Shaik_Nazeer_Resume.pdf" download="Shaik_Nazeer_Resume.pdf" class="download-cv-trigger tap-interactive block px-3 py-2.5 rounded-xl text-sm font-bold text-white bg-[#EA281B] text-center mt-2">Download Resume (PDF)</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ========================================================================= -->
+    <!-- 1. HERO SECTION (OBSIDIAN BLACK #0E0A0B + CRIMSON DISPLAY + FLOATING BADGES) -->
+    <!-- ========================================================================= -->
+    <section id="hero" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 bg-[#0E0A0B]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Left Column: Uppercase "I AM" + Exclusive Running "SHAIK NAZEER" + Role Sub-Lines -->
+          <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
+            <!-- Status & Location Pill -->
+            <div class="tap-interactive inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#220F13] border border-[#EA281B]/35 text-xs sm:text-sm font-medium text-white shadow-sm cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-[#EA281B] animate-ping"></span>
+              <span>Software Associate | Python &amp; AI/ML Developer</span>
+              <span class="text-[#EA281B]/60">|</span>
+              <span class="text-[#B5A8AA]">Ponnur, Guntur Dist., AP</span>
+            </div>
+
+            <!-- Exclusive Running Name Headline + Roles Underneath -->
+            <div>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight uppercase leading-[1.1] text-white">
+                I AM
+              </h1>
+              <div class="mt-2 font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight uppercase leading-[1.12] text-[#EA281B] name-crimson-glow min-h-[1.2em]">
+                <span id="hero-typed-text">SHAIK NAZEER</span><span class="typing-cursor"></span>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm lg:text-base font-semibold tracking-wide text-white/95">
+                <span class="text-[#EA281B]">&gt;_</span>
+                <span id="hero-subrole-text" class="text-white">Software Associate &bull; Python &amp; AI/ML Developer</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm font-mono text-[#B5A8AA]">
+                Software Associate &nbsp;|&nbsp; Python &amp; AI/ML Developer &nbsp;|&nbsp; Flutter &amp; Cross-Platform Builder &nbsp;|&nbsp; Generative AI &amp; Computer Vision
+              </p>
+            </div>
+
+            <!-- Concise Warm Gray Summary Paragraph -->
+            <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-[#B5A8AA] max-w-xl">
+              Motivated <strong class="text-white font-semibold">B.Tech CSE (AI &amp; ML)</strong> candidate with hands-on experience in <strong class="text-white font-semibold">Python, Flutter/Dart, React.js, and Generative AI</strong>. Proven track record of building cross-platform applications, machine learning computer vision systems, and real-time audio platforms.
+            </p>
+
+            <!-- Vibrant Red Pill CTA Buttons -->
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a href="Shaik_Nazeer_Resume.pdf" download="Shaik_Nazeer_Resume.pdf" data-spark="📄" class="download-cv-trigger tap-interactive btn-crimson inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-display font-bold text-sm tracking-wide">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                </svg>
+                <span>Download Resume (PDF)</span>
+              </a>
+
+              <a href="#projects" data-spark="🚀" class="tap-interactive inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#220F13] hover:bg-[#2C1318] text-white font-display font-bold text-sm border border-[#EA281B]/40 hover:border-[#EA281B]">
+                <span>Explore Projects</span>
+                <span>&rarr;</span>
+              </a>
+
+              <a href="#education" data-spark="🎓" class="tap-interactive inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#180B0E] hover:bg-[#2C1318] text-[#E5DADC] hover:text-white font-display font-bold text-sm border border-[#EA281B]/30">
+                <span>Education Details</span>
+              </a>
+            </div>
+
+            <!-- Direct Clickable Profile Pills (LinkedIn, GitHub, Email, Phone) -->
+            <div class="pt-2 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+              <a href="https://www.linkedin.com/in/nazeer-shaik-a25906320" target="_blank" rel="noopener noreferrer" data-spark="🔗" class="tap-interactive inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C0D10] hover:bg-[#2C1318] text-white border border-[#EA281B]/30 hover:border-[#EA281B]">
+                <svg class="w-3.5 h-3.5 fill-[#EA281B]" viewBox="0 0 24 24">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://github.com/shaik77803" target="_blank" rel="noopener noreferrer" data-spark="💻" class="tap-interactive inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C0D10] hover:bg-[#2C1318] text-white border border-[#EA281B]/30 hover:border-[#EA281B]">
+                <svg class="w-3.5 h-3.5 fill-[#EA281B]" viewBox="0 0 24 24">
+                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a href="mailto:nazeershaik1510@gmail.com" data-spark="✉️" class="tap-interactive inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C0D10] hover:bg-[#2C1318] text-white border border-[#EA281B]/30 hover:border-[#EA281B]">
+                <span class="text-[#EA281B] font-bold">@</span>
+                <span>nazeershaik1510@gmail.com</span>
+              </a>
+
+              <a href="tel:+917780363569" data-spark="📞" class="tap-interactive inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C0D10] hover:bg-[#2C1318] text-white border border-[#EA281B]/30 hover:border-[#EA281B]">
+                <span class="text-[#EA281B] font-bold">#</span>
+                <span>+91 7780363569</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Permanently Locked Portrait (`1000472692_5.png`) with Crimson Orbital Motion & Floating White Cards -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
+            <div id="hero-photo-wrapper" class="gyro-stage relative w-64 h-64 sm:w-80 sm:h-80 md:w-88 md:h-88 flex items-center justify-center cursor-pointer select-none group" title="Shaik Nazeer — Tap for 3D Spin">
+              
+              <!-- Ambient Crimson Glow Behind Portrait -->
+              <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-[#EA281B] via-[#7F1D1D] to-[#FF574A] opacity-40 blur-2xl group-hover:opacity-70 transition-opacity duration-500"></div>
+
+              <!-- Rotating Geometric Wireframe -->
+              <svg class="absolute -inset-6 w-[calc(100%+3rem)] h-[calc(100%+3rem)] text-[#EA281B]/30 orbit-cw-slow pointer-events-none" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6" />
+                <polygon points="100,4 196,100 100,196 4,100" stroke="currentColor" stroke-width="0.8" />
+                <polygon points="32,32 168,32 168,168 32,168" stroke="currentColor" stroke-width="0.8" />
+              </svg>
+
+              <!-- 3D Gyroscopic Crimson & White Rings -->
+              <div class="gyro-ring-a absolute -inset-3 rounded-full border-2 border-[#EA281B]/75 shadow-[0_0_16px_rgba(234,40,27,0.5)] pointer-events-none">
+                <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#FF3326] shadow-[0_0_12px_#FF3326]"></span>
+              </div>
+
+              <div class="gyro-ring-b absolute -inset-1.5 rounded-full border-2 border-white/45 shadow-[0_0_14px_rgba(255,255,255,0.25)] pointer-events-none">
+                <span class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-[0_0_12px_#FFFFFF]"></span>
+              </div>
+
+              <!-- Counter-Rotating Outer Dashed Orbit -->
+              <div class="absolute inset-0 rounded-full border-2 border-dashed border-[#EA281B]/55 orbit-ccw-med pointer-events-none"></div>
+
+              <!-- Inner Rotating Conic Crimson Halo Ring -->
+              <div class="absolute inset-3 rounded-full conic-halo-ring p-1.5 shadow-lg shadow-[#EA281B]/35 pointer-events-none">
+                <div class="w-full h-full rounded-full bg-[#0E0A0B]"></div>
+              </div>
+
+              <!-- Circular Portrait Frame (`1000472692_5.png` — Profile Picture) -->
+              <div id="hero-photo-frame" class="relative w-56 h-56 sm:w-68 sm:h-68 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-[#180B0E] shadow-2xl shadow-[#EA281B]/35 bg-[#1C0D10] z-10 transition-transform duration-300 group-hover:scale-[1.03]">
+                <img
+                  id="hero-portrait-img"
+                  src="1000472692_5.png"
+                  alt="Shaik Nazeer — Software Associate &amp; Python AI/ML Developer"
+                  draggable="false"
+                  style="object-fit: cover; object-position: top center;"
+                  class="w-full h-full pointer-events-none select-none"
+                  onerror="const fallbacks=['1000472692_4.png','1000472692_3.png','1000472692_2.png','1000472692.png'];const idx=parseInt(this.dataset.fbIdx||'0',10);if(idx<fallbacks.length){this.dataset.fbIdx=String(idx+1);this.src=fallbacks[idx];}else{this.onerror=null;this.src='https://placehold.co/400x400/220F13/FFFFFF?text=Shaik+Nazeer';}"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0E0A0B]/90 via-[#0E0A0B]/35 to-transparent flex items-end justify-center pb-2">
+                  <span class="font-mono text-[10px] tracking-wider uppercase text-white bg-[#EA281B] px-2.5 py-0.5 rounded-full font-bold shadow">
+                    Shaik Nazeer
+                  </span>
+                </div>
+              </div>
+
+              <!-- Interactive Profile Photo Upload Button -->
+              <input id="portrait-file-input" type="file" accept="image/*" class="hidden" />
+              <button
+                id="upload-portrait-btn"
+                type="button"
+                data-spark="📸"
+                title="Upload or Change Profile Picture"
+                aria-label="Upload or Change Profile Picture"
+                class="tap-interactive absolute bottom-1 right-1 sm:bottom-2 sm:right-2 z-30 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#EA281B] hover:bg-[#FF3326] text-white border-2 border-white shadow-xl text-xs font-display font-bold cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Upload Photo</span>
+              </button>
+
+              <!-- Floating Crisp White Card Badge 1 (Top Right) -->
+              <div data-spark="🏆" class="tap-interactive badge-float-1 absolute -top-2 -right-3 sm:-right-4 z-20 px-3.5 py-2.5 rounded-2xl bg-white text-[#0E0A0B] shadow-2xl border border-white/80 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-[#EA281B]/12 text-[#EA281B] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                </span>
+                <div class="leading-tight">
+                  <p class="font-display text-xs font-extrabold text-[#0E0A0B]">100% SSC</p>
+                  <p class="text-[10px] font-semibold text-[#57494C]">Distinction Topper</p>
+                </div>
+              </div>
+
+              <!-- Floating Crisp White Card Badge 2 (Bottom Left) -->
+              <div data-spark="🎓" class="tap-interactive badge-float-2 absolute bottom-2 -left-4 sm:-left-6 z-20 px-3.5 py-2.5 rounded-2xl bg-white text-[#0E0A0B] shadow-2xl border border-white/80 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-[#EA281B] text-white flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+                  AI
+                </span>
+                <div class="leading-tight">
+                  <p class="font-display text-sm font-extrabold text-[#0E0A0B]">77% B.Tech</p>
+                  <p class="text-[10px] font-semibold text-[#57494C]">CSE (AI &amp; ML) &bull; Vertex AI</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- CONTINUOUS RUNNING TECH & CREDENTIAL MARQUEE TICKER                       -->
+    <!-- ========================================================================= -->
+    <div class="marquee-wrapper relative z-10 w-full overflow-hidden bg-[#180B0E] border-y border-[#EA281B]/25 py-3">
+      <div class="marquee-track flex items-center gap-8 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-white/90">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>B.Tech CSE (AI &amp; ML) — 77%</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>Python &amp; OpenCV Computer Vision</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>Flutter &amp; Dart Clean Architecture</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>Google Cloud Vertex AI Badge</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>React.js &amp; Modern Web Stack</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>CodeAlpha Certified + LOR</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>SSC 100% Distinction Topper</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>Wadhwani Certified Practice Venture</span>
+        <!-- Duplicate Set for Seamless Loop -->
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>B.Tech CSE (AI &amp; ML) — 77%</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>Python &amp; OpenCV Computer Vision</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>Flutter &amp; Dart Clean Architecture</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>Google Cloud Vertex AI Badge</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>React.js &amp; Modern Web Stack</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>CodeAlpha Certified + LOR</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#EA281B]"></span>SSC 100% Distinction Topper</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span>Wadhwani Certified Practice Venture</span>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 2. EDUCATION & ACADEMIC QUALIFICATIONS SHOWCASE (HIGH VISIBILITY)         -->
+    <!-- ========================================================================= -->
+    <section id="education" class="reveal-section py-16 sm:py-24 bg-[#180B0E] border-b border-[#EA281B]/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#EA281B]">ACADEMIC EXCELLENCE &amp; PROFILE</p>
+          <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+            EDUCATION &amp; QUALIFICATION DETAILS
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[#B5A8AA]">Complete academic record from Secondary School through Bachelor of Technology in CSE (AI &amp; ML).</p>
+        </div>
+
+        <!-- Top 2x2 Academic & Profile Bento Grid + Red-Dot Spec List -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left 6 Cols: 2x2 Bento Cards -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Bento 1: B.Tech CSE (AI & ML) -->
+            <div data-spark="🎓" class="tap-interactive tilt-card holo-card rounded-2xl bg-[#220F13] border-2 border-[#EA281B] p-6 shadow-xl shadow-[#EA281B]/15 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#EA281B] text-white">2023 – Present</span>
+                <span class="text-xs font-mono font-bold text-[#FF574A]">Grad: 2027</span>
+              </div>
+              <p class="mt-3 font-display text-[3.1rem] font-extrabold text-white leading-none">77%</p>
+              <h3 class="mt-2.5 font-display text-[1.15rem] font-extrabold uppercase text-white leading-snug">
+                B.TECH — CSE (AI &amp; ML)
+              </h3>
+              <p class="mt-1 text-[0.95rem] font-medium text-[#E5DADC]">
+                RV Institute of Technology, Chebrolu
+              </p>
+            </div>
+
+            <!-- Bento 2: SSC 100% White Highlight Card -->
+            <div data-spark="🏆" class="tap-interactive tilt-card holo-card rounded-2xl bg-white text-[#0E0A0B] border-2 border-white p-6 shadow-xl cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#EA281B] text-white">2019 – 2020</span>
+                <span class="text-xs font-mono font-extrabold text-[#EA281B]">DISTINCTION</span>
+              </div>
+              <p class="mt-3 font-display text-[3.1rem] font-extrabold text-[#0E0A0B] leading-none">100%</p>
+              <h3 class="mt-2.5 font-display text-[1.15rem] font-extrabold uppercase text-[#0E0A0B] leading-snug">
+                SSC (10TH STANDARD)
+              </h3>
+              <p class="mt-1 text-[0.95rem] font-semibold text-[#57494C]">
+                Sai Adarsha Public School, Ponnur
+              </p>
+            </div>
+
+            <!-- Bento 3: Intermediate M.P.C White Highlight Card -->
+            <div data-spark="📐" class="tap-interactive tilt-card holo-card rounded-2xl bg-white text-[#0E0A0B] border-2 border-white p-6 shadow-xl cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#0E0A0B] text-white">2020 – 2023</span>
+                <span class="text-xs font-mono font-bold text-[#57494C]">M.P.C STREAM</span>
+              </div>
+              <p class="mt-3 font-display text-[3.1rem] font-extrabold text-[#0E0A0B] leading-none">60%</p>
+              <h3 class="mt-2.5 font-display text-[1.15rem] font-extrabold uppercase text-[#0E0A0B] leading-snug">
+                INTERMEDIATE (M.P.C)
+              </h3>
+              <p class="mt-1 text-[0.95rem] font-semibold text-[#57494C]">
+                B.S.R Junior College, Renigunta
+              </p>
+            </div>
+
+            <!-- Bento 4: Projects & Credentials Summary -->
+            <div data-spark="⚡" class="tap-interactive tilt-card holo-card rounded-2xl bg-[#220F13] border border-[#EA281B]/45 p-6 shadow-xl cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#EA281B]/20 text-[#FF574A] border border-[#EA281B]/40">PORTFOLIO</span>
+                <span class="text-xs font-mono font-bold text-white">VERIFIED</span>
+              </div>
+              <p class="mt-3 font-display text-[3.1rem] font-extrabold text-[#EA281B] leading-none">4 + 6</p>
+              <h3 class="mt-2.5 font-display text-[1.15rem] font-extrabold uppercase text-white leading-snug">
+                PROJECTS &amp; CREDENTIALS
+              </h3>
+              <p class="mt-1 text-[0.95rem] font-medium text-[#E5DADC]">
+                2 Internships &bull; Google Cloud &amp; CodeAlpha LOR
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: Large Readable Red-Dot Profile & Academic Specification List -->
+          <div class="lg:col-span-6 crimson-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white">
+              WHO AM I ?
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-[#B5A8AA]">
+              Software Associate &amp; AI/ML Developer from Ponnur, Andhra Pradesh, passionate about building scalable Python computer vision pipelines, modular Flutter mobile apps, and responsive web platforms.
+            </p>
+
+            <ul class="pt-2 space-y-3 text-base sm:text-[1.08rem] leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">B.Tech Degree :</strong> <span class="text-[#E5DADC]">Computer Science &amp; Engineering (AI &amp; ML) — 77%</span></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">College :</strong> <span class="text-[#E5DADC]">RV Institute of Technology, Chebrolu (2023 – Present, Grad 2027)</span></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">Intermediate :</strong> <span class="text-[#E5DADC]">M.P.C — B.S.R Junior College, Renigunta (2020 – 2023) — 60%</span></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">SSC (10th) :</strong> <span class="text-[#E5DADC]">Sai Adarsha Public School, Ponnur (2019 – 2020) — 100%</span></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">Location :</strong> <span class="text-[#E5DADC]">Ponnur, Guntur Dist., Andhra Pradesh</span></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">Languages :</strong> <span class="text-[#E5DADC]">English, Telugu, Urdu, Hindi</span></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA281B] mt-2 shrink-0"></span>
+                <div><strong class="text-white font-bold">Availability :</strong> <span class="text-[#E5DADC]">Open to Software Associate, Python &amp; AI/ML Roles</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Full-Width Academic Timeline Cards -->
+        <div class="mt-8 space-y-4">
+          <!-- Timeline 1: B.Tech -->
+          <div data-spark="🎓" class="tap-interactive crimson-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-[#EA281B] flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#EA281B] text-white mb-2">
+                2023 – Present &bull; Expected Graduation 2027
+              </span>
+              <h3 class="font-display text-xl sm:text-[1.35rem] font-extrabold text-white">
+                Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering (AI &amp; ML)
+              </h3>
+              <p class="mt-1 text-base sm:text-[1.05rem] font-medium text-[#E5DADC]">
+                RV Institute of Technology (RVIT Autonomous), Chebrolu
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-5 py-2.5 rounded-2xl bg-white text-[#0E0A0B] font-display text-lg sm:text-xl font-extrabold shadow">
+                Percentage: 77%
+              </span>
+            </div>
+          </div>
+
+          <!-- Timeline 2: Intermediate -->
+          <div data-spark="📐" class="tap-interactive crimson-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-white/70 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#0E0A0B] text-white border border-[#EA281B]/40 mb-2">
+                2020 – 2023
+              </span>
+              <h3 class="font-display text-xl sm:text-[1.35rem] font-extrabold text-white">
+                Intermediate (M.P.C — Mathematics, Physics, Chemistry)
+              </h3>
+              <p class="mt-1 text-base sm:text-[1.05rem] font-medium text-[#E5DADC]">
+                B.S.R Junior College, Renigunta
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-5 py-2.5 rounded-2xl bg-[#0E0A0B] text-white border border-[#EA281B]/50 font-display text-lg sm:text-xl font-extrabold">
+                Percentage: 60%
+              </span>
+            </div>
+          </div>
+
+          <!-- Timeline 3: SSC -->
+          <div data-spark="🏆" class="tap-interactive crimson-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-[#EA281B] flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#EA281B] text-white mb-2">
+                2019 – 2020
+              </span>
+              <h3 class="font-display text-xl sm:text-[1.35rem] font-extrabold text-white">
+                Secondary School Certificate (SSC — 10th Standard)
+              </h3>
+              <p class="mt-1 text-base sm:text-[1.05rem] font-medium text-[#E5DADC]">
+                Sai Adarsha Public School, Ponnur
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-5 py-2.5 rounded-2xl bg-white text-[#0E0A0B] font-display text-lg sm:text-xl font-extrabold shadow">
+                Percentage: 100% (Distinction)
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 3. CATEGORIZED TECHNICAL & SOFT SKILLS SECTION (OBSIDIAN #0E0A0B)         -->
+    <!-- ========================================================================= -->
+    <section id="skills" class="reveal-section py-16 sm:py-24 bg-[#0E0A0B]/85 border-b border-[#EA281B]/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#EA281B]">CORE STACK &amp; CAPABILITIES</p>
+          <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+            TECHNICAL &amp; SOFT SKILLS
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[#B5A8AA]">Tap any skill pill to see where it was applied across projects and internships.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Category 1: Programming Languages -->
+          <div class="crimson-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#EA281B]/15 border border-[#EA281B]/40 text-[#EA281B] flex items-center justify-center font-mono font-bold text-sm">{ }</span>
+              <h3 class="font-display text-lg font-extrabold text-white">Programming Languages</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-skill="Python" data-usage="Traffic Signal Recognition CNNs, CodeAlpha Hangman Game & APSSDC Workshop" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Python</button>
+              <button type="button" data-skill="Java" data-usage="Object-Oriented Programming & Core Data Structures" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Java</button>
+              <button type="button" data-skill="Dart" data-usage="Recipe Recommendation Cross-Platform Flutter App" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Dart</button>
+              <button type="button" data-skill="JavaScript" data-usage="BeatBox Music Streaming Web App & Async Audio Buffering" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">JavaScript</button>
+              <button type="button" data-skill="SQL" data-usage="Relational Database Queries & Schema Design" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">SQL</button>
+              <button type="button" data-skill="C (Basics)" data-usage="Procedural Programming & Memory Fundamentals" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">C (Basics)</button>
+            </div>
+          </div>
+
+          <!-- Category 2: Frameworks & Web -->
+          <div class="crimson-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#EA281B]/15 border border-[#EA281B]/40 text-[#EA281B] flex items-center justify-center font-mono font-bold text-sm">&lt;/&gt;</span>
+              <h3 class="font-display text-lg font-extrabold text-white">Frameworks &amp; Web</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-skill="Flutter (Clean Architecture)" data-usage="Modular Domain, Data & Presentation layers in Recipe Recommendation App" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Flutter (Clean Architecture)</button>
+              <button type="button" data-skill="React.js" data-usage="Modular UI components in BeatBox Music Streaming Web Platform" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">React.js</button>
+              <button type="button" data-skill="REST APIs" data-usage="Real-time ingredient lookup & dynamic recipe filtering" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">REST APIs</button>
+              <button type="button" data-skill="HTML5" data-usage="Infosys Springboard Certified & APSCHE Web Internship" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">HTML5</button>
+              <button type="button" data-skill="CSS3" data-usage="Infosys Springboard Certified Responsive Layouts & Animations" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">CSS3</button>
+            </div>
+          </div>
+
+          <!-- Category 3: AI / ML & Cloud -->
+          <div class="crimson-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#EA281B]/15 border border-[#EA281B]/40 text-[#EA281B] flex items-center justify-center font-mono font-bold text-sm">AI</span>
+              <h3 class="font-display text-lg font-extrabold text-white">AI / ML &amp; Cloud</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-skill="Computer Vision" data-usage="Real-time traffic symbol & color classification with OpenCV" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Computer Vision</button>
+              <button type="button" data-skill="Generative AI" data-usage="Google Cloud Vertex AI multimodal prompt workflows" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Generative AI</button>
+              <button type="button" data-skill="Prompt Engineering" data-usage="Structured zero-shot & few-shot prompt design in Vertex AI" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Prompt Engineering</button>
+              <button type="button" data-skill="Google Cloud (Vertex AI)" data-usage="Earned Prompt Design in Vertex AI Skill Badge" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Google Cloud (Vertex AI)</button>
+            </div>
+          </div>
+
+          <!-- Category 4: Developer Tools -->
+          <div class="crimson-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#EA281B]/15 border border-[#EA281B]/40 text-[#EA281B] flex items-center justify-center font-mono font-bold text-sm">GIT</span>
+              <h3 class="font-display text-lg font-extrabold text-white">Developer Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-skill="Git" data-usage="Distributed version control & branching workflows" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Git</button>
+              <button type="button" data-skill="GitHub" data-usage="Repository hosting & open-source portfolio at github.com/shaik77803" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">GitHub</button>
+              <button type="button" data-skill="VS Code" data-usage="Primary IDE for Flutter, React.js & Python engineering" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">VS Code</button>
+              <button type="button" data-skill="Google Colab" data-usage="GPU-accelerated CNN model training & dataset preprocessing" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Google Colab</button>
+            </div>
+          </div>
+
+          <!-- Category 5: Soft Skills & Languages -->
+          <div class="md:col-span-2 crimson-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#EA281B]/15 border border-[#EA281B]/40 text-[#EA281B] flex items-center justify-center font-mono font-bold text-sm">PRO</span>
+              <h3 class="font-display text-lg font-extrabold text-white">Soft Skills &amp; Multilingual Fluency</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-skill="Leadership" data-usage="Wadhwani Foundation Ignite India Certified Practice Venture" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Leadership</button>
+              <button type="button" data-skill="Communication" data-usage="Clear technical documentation & cross-functional collaboration" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Communication</button>
+              <button type="button" data-skill="Problem-Solving" data-usage="Clean Architecture refactoring & real-time CV pipeline optimization" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Problem-Solving</button>
+              <button type="button" data-skill="Punctuality" data-usage="Consistent on-time internship & milestone delivery (CodeAlpha LOR)" class="skill-pill tap-interactive px-3.5 py-2 rounded-xl bg-[#0E0A0B] hover:bg-[#EA281B] text-white text-xs sm:text-sm font-mono font-semibold border border-[#EA281B]/35 cursor-pointer">Punctuality</button>
+              <span class="px-3.5 py-2 rounded-xl bg-white text-[#0E0A0B] text-xs sm:text-sm font-mono font-bold">Languages: English, Telugu, Urdu, Hindi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 4. ALL 4 PROJECTS SECTION (WITH PROJECT-SPECIFIC LIVE ANIMATIONS)         -->
+    <!-- ========================================================================= -->
+    <section id="projects" class="reveal-section py-16 sm:py-24 bg-[#180B0E] border-b border-[#EA281B]/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#EA281B]">ENGINEERING PORTFOLIO (01 – 04)</p>
+            <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+              FEATURED TECHNICAL PROJECTS
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-[#B5A8AA]">All 4 projects feature live interactive project-specific animations. Tap any animation stage to trigger live actions, or tap a card to inspect architecture details.</p>
+          </div>
+
+          <!-- Category Filter Tabs (`All Projects (4)` Active by Default) -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn tap-interactive btn-crimson px-4 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+              All Projects (4)
+            </button>
+            <button type="button" data-filter="ai" class="filter-btn tap-interactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#220F13] text-[#B5A8AA] border border-[#EA281B]/30 cursor-pointer">
+              AI &amp; Python
+            </button>
+            <button type="button" data-filter="mobile" class="filter-btn tap-interactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#220F13] text-[#B5A8AA] border border-[#EA281B]/30 cursor-pointer">
+              Mobile / Flutter
+            </button>
+            <button type="button" data-filter="web" class="filter-btn tap-interactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#220F13] text-[#B5A8AA] border border-[#EA281B]/30 cursor-pointer">
+              Web
+            </button>
+          </div>
+        </div>
+
+        <!-- 2x2 Grid of All 4 Complete Project Cards with Project-Specific Live Animations -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+          <!-- PROJECT 01: Traffic Signal Recognition System -->
+          <article
+            data-category="ai"
+            data-cat-label="AI & Computer Vision"
+            data-title="Traffic Signal Recognition System"
+            data-metrics="43-Class CNN • 96%+ Accuracy • 25+ FPS"
+            data-repo="https://github.com/shaik77803/Traffic-Signal-Recognition"
+            data-tags="Python, OpenCV, TensorFlow / Keras, Deep Learning (CNN), Computer Vision"
+            data-details="Trained a deep Convolutional Neural Network (CNN) across 43 traffic sign classes achieving 96%+ validation accuracy in real-time color and pattern classification.|Preprocessed live video streams at 25+ FPS with lighting-invariant normalization and bounding-box detection for road-safety assistance.|Engineered modular Python inference scripts ready for edge-camera deployment."
+            data-spark="🚦"
+            class="project-card tap-interactive tilt-card holo-card crimson-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EA281B]/20 text-[#FF574A] border border-[#EA281B]/40">
+                  AI &amp; Computer Vision
+                </span>
+                <span class="font-display text-2xl font-extrabold text-[#EA281B]/80">01</span>
+              </div>
+
+              <!-- LIVE PROJECT 01 ANIMATION STAGE: Traffic Signal + OpenCV Bounding Box Scanner -->
+              <div id="anim-stage-traffic" onclick="event.stopPropagation(); window.cycleTrafficSignal && window.cycleTrafficSignal();" title="Tap to cycle Traffic Signal CV Detection" class="mt-4 relative h-36 rounded-xl bg-[#0E0A0B] border border-[#EA281B]/35 overflow-hidden p-3.5 flex items-center justify-between gap-3 select-none">
+                <div class="cv-laser-line absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#EA281B] to-transparent shadow-[0_0_12px_#EA281B] pointer-events-none z-20"></div>
+
+                <div class="relative z-10 flex flex-col items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#180B0E] border border-white/15 shadow-inner shrink-0">
+                  <span id="tl-red" class="w-5 h-5 rounded-full bg-[#EA281B] shadow-[0_0_14px_#EA281B] transition-all duration-300"></span>
+                  <span id="tl-yellow" class="w-5 h-5 rounded-full bg-amber-400/25 transition-all duration-300"></span>
+                  <span id="tl-green" class="w-5 h-5 rounded-full bg-emerald-400/25 transition-all duration-300"></span>
+                </div>
+
+                <div class="relative z-10 flex-1 h-full rounded-lg border border-dashed border-[#EA281B]/55 bg-[#180B0E]/75 p-2.5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#B5A8AA]">
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#EA281B] animate-ping"></span>OPENCV CNN FEED</span>
+                    <span class="text-white font-bold">25+ FPS</span>
+                  </div>
+
+                  <div id="cv-bbox-box" class="cv-bbox-target my-auto px-2.5 py-1.5 rounded border-2 border-[#EA281B] bg-[#EA281B]/10 flex items-center justify-between">
+                    <span id="cv-class-label" class="font-mono text-xs font-bold text-white tracking-tight">CLASS: RED_STOP</span>
+                    <span id="cv-conf-label" class="font-mono text-[11px] font-bold text-[#FF574A]">99.4%</span>
+                  </div>
+
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#B5A8AA]">
+                    <span>TensorFlow/Keras</span>
+                    <span class="text-white/80">Tap to switch signal &orarr;</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="mt-4 font-display text-xl sm:text-2xl font-extrabold text-white">
+                Traffic Signal Recognition System
+              </h3>
+
+              <div class="mt-2.5 inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs font-bold text-emerald-300">
+                <span>43-Class CNN &bull; 96%+ Accuracy &bull; 25+ FPS</span>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">Python</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">OpenCV</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">TensorFlow / Keras</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">Computer Vision</span>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-sm sm:text-[0.95rem] leading-relaxed text-[#E5DADC]">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#EA281B] font-bold mt-0.5">&bull;</span>
+                  <span>Trained a deep CNN across <strong class="text-white">43 traffic sign classes</strong> achieving <strong class="text-white">96%+ validation accuracy</strong> in real-time color and pattern classification.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#EA281B] font-bold mt-0.5">&bull;</span>
+                  <span>Preprocessed live video streams at <strong class="text-white">25+ FPS</strong> with lighting-invariant normalization for dependable road-safety detection.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#EA281B]/20 flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EA281B]">
+                <span>Live Preview &amp; Architecture</span>
+                <span>&rarr;</span>
+              </span>
+              <a href="https://github.com/shaik77803/Traffic-Signal-Recognition" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3.5 py-1.5 rounded-full bg-white text-[#0E0A0B] hover:bg-[#EA281B] hover:text-white text-xs font-bold transition-colors">
+                Source Code &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: Recipe Recommendation Application -->
+          <article
+            data-category="mobile"
+            data-cat-label="Mobile App Development"
+            data-title="Recipe Recommendation Application"
+            data-metrics="3-Layer Clean Architecture • Offline Cache"
+            data-repo="https://github.com/shaik77803/Recipe-Recommendation-Flutter"
+            data-tags="Flutter, Dart, Clean Architecture, REST APIs, Local Caching"
+            data-details="Built a cross-platform Flutter mobile application decoupled across 3 Clean Architecture layers (Domain, Data, Presentation) for high modularity and testability.|Integrated external RESTful endpoints for real-time ingredient lookup, dynamic multi-filter recipe queries, and offline local caching.|Reduced repeat API latency with local cache persistence and smooth reactive state management."
+            data-spark="📱"
+            class="project-card tap-interactive tilt-card holo-card crimson-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EA281B]/20 text-[#FF574A] border border-[#EA281B]/40">
+                  Mobile App Development
+                </span>
+                <span class="font-display text-2xl font-extrabold text-[#EA281B]/80">02</span>
+              </div>
+
+              <!-- LIVE PROJECT 02 ANIMATION STAGE: Flutter Clean Architecture & Floating Ingredients -->
+              <div id="anim-stage-recipe" onclick="event.stopPropagation(); window.triggerRecipeMatch && window.triggerRecipeMatch();" title="Tap to fetch live REST API recipe match" class="mt-4 relative h-36 rounded-xl bg-[#0E0A0B] border border-[#EA281B]/35 overflow-hidden p-3.5 flex flex-col justify-between select-none">
+                <div class="flex items-center justify-between gap-2 z-10">
+                  <div class="flex items-center gap-1.5">
+                    <span class="ing-float-a inline-flex items-center px-2 py-0.5 rounded-full bg-[#220F13] border border-[#EA281B]/40 text-[11px] text-white font-semibold">🍅 Tomato</span>
+                    <span class="ing-float-b inline-flex items-center px-2 py-0.5 rounded-full bg-[#220F13] border border-[#EA281B]/40 text-[11px] text-white font-semibold">🌿 Basil</span>
+                    <span class="ing-float-a inline-flex items-center px-2 py-0.5 rounded-full bg-[#220F13] border border-[#EA281B]/40 text-[11px] text-white font-semibold">🧄 Garlic</span>
+                  </div>
+                  <span id="recipe-api-badge" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">GET 200 OK</span>
+                </div>
+
+                <div class="relative h-2 rounded-full bg-[#180B0E] overflow-hidden my-1">
+                  <div class="api-packet-dot absolute top-0 h-full w-20 rounded-full bg-gradient-to-r from-transparent via-[#EA281B] to-white"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 z-10 text-center">
+                  <div id="ca-layer-data" class="py-1.5 px-2 rounded-lg bg-[#180B0E] border border-[#EA281B]/40 transition-all duration-300">
+                    <p class="font-mono text-[10px] font-bold text-[#FF574A]">DATA</p>
+                    <p class="text-[9px] text-[#B5A8AA]">REST + Cache</p>
+                  </div>
+                  <div id="ca-layer-domain" class="py-1.5 px-2 rounded-lg bg-[#180B0E] border border-white/25 transition-all duration-300">
+                    <p class="font-mono text-[10px] font-bold text-white">DOMAIN</p>
+                    <p class="text-[9px] text-[#B5A8AA]">Use Cases</p>
+                  </div>
+                  <div id="ca-layer-ui" class="py-1.5 px-2 rounded-lg bg-[#180B0E] border border-[#EA281B]/40 transition-all duration-300">
+                    <p class="font-mono text-[10px] font-bold text-[#FF574A]">FLUTTER UI</p>
+                    <p id="recipe-match-name" class="text-[9px] text-white font-semibold truncate">Arrabbiata Pasta</p>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="mt-4 font-display text-xl sm:text-2xl font-extrabold text-white">
+                Recipe Recommendation Application
+              </h3>
+
+              <div class="mt-2.5 inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs font-bold text-emerald-300">
+                <span>3-Layer Clean Architecture &bull; Offline Cache</span>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">Flutter</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">Dart</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">Clean Architecture</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">REST APIs</span>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-sm sm:text-[0.95rem] leading-relaxed text-[#E5DADC]">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#EA281B] font-bold mt-0.5">&bull;</span>
+                  <span>Engineered a cross-platform Flutter app across <strong class="text-white">3 Clean Architecture layers</strong> (Domain, Data, Presentation) for high modularity.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#EA281B] font-bold mt-0.5">&bull;</span>
+                  <span>Reduced repeat network latency via <strong class="text-white">offline local caching</strong> alongside real-time REST API ingredient lookup and dynamic filtering.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#EA281B]/20 flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EA281B]">
+                <span>Live Preview &amp; Architecture</span>
+                <span>&rarr;</span>
+              </span>
+              <a href="https://github.com/shaik77803/Recipe-Recommendation-Flutter" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3.5 py-1.5 rounded-full bg-white text-[#0E0A0B] hover:bg-[#EA281B] hover:text-white text-xs font-bold transition-colors">
+                Source Code &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: BeatBox — Music Streaming Web Platform -->
+          <article
+            data-category="web"
+            data-cat-label="Frontend Web Development"
+            data-title="BeatBox — Music Streaming Web Platform"
+            data-metrics="Zero-Latency Audio Engine"
+            data-repo="https://github.com/shaik77803/BeatBox-Web-Player"
+            data-tags="React.js, JavaScript, HTML5, CSS3, Web Audio API"
+            data-details="Designed and implemented an interactive audio streaming web platform featuring custom playback controls, playlist curation, and dynamic queue management.|Built modular React.js UI components optimized for 100% responsive usability across mobile, tablet, and desktop viewports.|Engineered asynchronous HTML5/Web Audio buffering and state synchronization for zero-latency track transitions."
+            data-spark="🎵"
+            class="project-card tap-interactive tilt-card holo-card crimson-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EA281B]/20 text-[#FF574A] border border-[#EA281B]/40">
+                  Frontend Web Development
+                </span>
+                <span class="font-display text-2xl font-extrabold text-[#EA281B]/80">03</span>
+              </div>
+
+              <!-- LIVE PROJECT 03 ANIMATION STAGE: BeatBox Spinning Vinyl + Real-Time Equalizer Bars -->
+              <div id="anim-stage-beatbox" onclick="event.stopPropagation(); window.boostBeatboxBass && window.boostBeatboxBass();" title="Tap to boost BeatBox audio equalizer" class="mt-4 relative h-36 rounded-xl bg-[#0E0A0B] border border-[#EA281B]/35 overflow-hidden p-3.5 flex items-center gap-4 select-none">
+                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                  <span class="music-note-1 absolute -top-1 right-1 text-sm font-bold text-[#EA281B] pointer-events-none">&#9834;</span>
+                  <span class="music-note-2 absolute top-1 -left-1 text-sm font-bold text-white pointer-events-none">&#9835;</span>
+                  <div class="vinyl-spin w-18 h-18 rounded-full bg-gradient-to-tr from-[#180B0E] via-[#2C1318] to-[#0E0A0B] border-2 border-[#EA281B] shadow-[0_0_16px_rgba(234,40,27,0.45)] flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center">
+                      <div class="w-5 h-5 rounded-full bg-[#EA281B] border-2 border-white"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-1 h-full flex flex-col justify-between py-0.5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="font-display text-xs font-extrabold text-white">BeatBox Audio Stream</p>
+                      <p class="font-mono text-[10px] text-[#FF574A]">Zero-Latency Buffer &bull; Tap to Boost</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-[#EA281B] text-white font-mono text-[10px] font-bold">LIVE</span>
+                  </div>
+
+                  <div id="beatbox-eq-bars" class="h-12 flex items-end gap-1 pt-2"></div>
+
+                  <div class="w-full h-1.5 rounded-full bg-[#220F13] overflow-hidden">
+                    <div id="beatbox-progress" class="h-full w-2/3 rounded-full bg-gradient-to-r from-[#EA281B] to-white transition-all duration-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="mt-4 font-display text-xl sm:text-2xl font-extrabold text-white">
+                BeatBox — Music Streaming Web Platform
+              </h3>
+
+              <div class="mt-2.5 inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs font-bold text-emerald-300">
+                <span>Zero-Latency Audio Engine &bull; Custom Queue</span>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">React.js</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">HTML5</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#0E0A0B] text-white border border-[#EA281B]/30">CSS3</span>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-sm sm:text-[0.95rem] leading-relaxed text-[#E5DADC]">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#EA281B] font-bold mt-0.5">&bull;</span>
+                  <span>Designed an interactive audio streaming platform with custom playback controls, playlist curation, and <strong class="text-white">zero-latency queue transitions</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#EA281B] font-bold mt-0.5">&bull;</span>
+                  <span>Built <strong class="text-white">modular React.js components</strong> with asynchronous audio buffering across mobile and desktop breakpoints.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#EA281B]/20 flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EA281B]">
+                <span>Live Preview &amp; Architecture</span>
+                <span>&rarr;</span>
+              </span>
+              <a href="https://github.com/shaik77803/BeatBox-Web-Player" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3.5 py-1.5 rounded-full bg-white text-[#0E0A0B] hover:bg-[#EA281B] hover:text-white text-xs font-bold transition-colors">
+                Source Code &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: Hangman Interactive Python Game -->
+          <article
+            data-category="ai"
+            data-cat-label="Python & UI Development"
+            data-title="Hangman Interactive Python Game"
+            data-metrics="CodeAlpha Certified + LOR"
+            data-repo="https://github.com/shaik77803/Hangman-Python"
+            data-tags="Python, Frontend UI, Game Logic"
+            data-details="Developed during the CodeAlpha Python Internship (Jan 2024 – Feb 2024).|Engineered interactive word-guessing game logic, dynamic 6-life attempt tracking, and zero-crash input validation.|Designed clean frontend interface screens that earned official CodeAlpha certification and a Letter of Recommendation (LOR)."
+            data-spark="🎮"
+            class="project-card tap-interactive tilt-card holo-card crimson-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap
